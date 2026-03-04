@@ -1,0 +1,260 @@
+/* Color Variables */
+:root {
+    --primary-color: #2c3e50; /* Dark Blue */
+    --secondary-color: #3498db; /* Bright Blue for accents */
+    --background-color: #ecf0f1; /* Light Gray */
+    --text-color: #2c3e50;
+    --completed-color: #95a5a6; /* Gray for completed tasks */
+    --error-color: #e74c3c;
+    
+    /* Color Variables for Priority */
+    --priority-high: #e74c3c;   /* Red */
+    --priority-medium: #f39c12; /* Orange */
+    --priority-low: #2ecc71;    /* Green */
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: var(--background-color);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+}
+
+.todo-app {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 500px;
+}
+
+h1 {
+    color: var(--primary-color);
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* --- Input Section Styling (Flexbox) --- */
+.input-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap; /* Allow wrapping on small screens */
+}
+
+#taskInput {
+    flex-grow: 1; 
+    padding: 10px 15px;
+    border: 2px solid var(--completed-color);
+    border-radius: 5px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+#taskInput:focus {
+    border-color: var(--secondary-color);
+    outline: none;
+}
+
+#taskPriority {
+    padding: 10px;
+    border: 2px solid var(--completed-color);
+    border-radius: 5px;
+    font-size: 16px;
+    background-color: white;
+    color: var(--primary-color);
+    cursor: pointer;
+}
+
+#addButton {
+    background-color: var(--secondary-color);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
+
+#addButton:hover {
+    background-color: #2980b9;
+}
+
+#voiceButton {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 15px; 
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 1; 
+    transition: background-color 0.3s;
+}
+
+#voiceButton.listening {
+    background-color: var(--priority-high); 
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(231, 76, 60, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(231, 76, 60, 0); }
+}
+
+/* --- Controls/Filter Section Styling (Flexbox) --- */
+.controls-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 10px 0;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+}
+
+.filter-buttons button {
+    background: none;
+    border: none;
+    color: var(--primary-color);
+    padding: 5px 10px;
+    margin-right: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+.filter-buttons button.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+#clearCompletedButton {
+    background: var(--error-color);
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s;
+}
+
+#clearCompletedButton:hover {
+    background: #c0392b;
+}
+
+/* --- To-Do List Styling (Flexbox for each item) --- */
+#taskList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+    transition: background-color 0.3s;
+    position: relative; /* For the priority bar */
+    padding-left: 15px; /* Space for the priority bar */
+}
+
+.task-item:last-child {
+    border-bottom: none;
+}
+
+/* Priority Indicator Bar (small colored bar on the left) */
+.task-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 6px;
+    border-radius: 3px 0 0 3px;
+}
+
+.task-item.priority-high::before { background-color: var(--priority-high); }
+.task-item.priority-medium::before { background-color: var(--priority-medium); }
+.task-item.priority-low::before { background-color: var(--priority-low); }
+
+
+.task-content {
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+    cursor: pointer;
+}
+
+.task-text {
+    margin-left: 10px;
+    color: var(--text-color);
+    flex-grow: 1;
+    word-break: break-word; 
+}
+
+/* Style for completed tasks (strikethrough) */
+.completed .task-text {
+    text-decoration: line-through;
+    color: var(--completed-color);
+}
+
+.delete-button {
+    background: none;
+    border: none;
+    color: var(--completed-color);
+    font-size: 18px;
+    cursor: pointer;
+    padding: 5px;
+    margin-left: 10px;
+    transition: color 0.3s;
+}
+
+.delete-button:hover {
+    color: var(--error-color);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 550px) {
+    .todo-app {
+        margin: 10px;
+        padding: 20px;
+    }
+    
+    .input-container {
+        flex-direction: row; 
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    
+    #taskInput {
+        flex-basis: 100%; 
+    }
+
+    #taskPriority, #addButton, #voiceButton {
+        flex-basis: auto; 
+    }
+    
+    .controls-container {
+        flex-direction: column;
+        gap: 15px;
+        align-items: stretch;
+    }
+    
+    .filter-buttons {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}
